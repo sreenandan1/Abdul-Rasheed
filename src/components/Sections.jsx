@@ -587,11 +587,11 @@ export function ProductsSection({ onOpenLightbox }) {
             <ShinyText>04 · Digital Platforms</ShinyText>
           </Reveal>
           <h2 className="section-heading">
-            <BlurText text="Products by Ozfero" />
+            <BlurText text="Products" />
           </h2>
           <Reveal delay={0.06}>
             <p className="section-sub">
-              Explore the Attendance &amp; Payroll Application, a workforce management solution by Ozfero Digital Solutions.
+              Explore the Attendance &amp; Payroll Application for employee attendance, workforce monitoring, and payroll management.
             </p>
           </Reveal>
         </div>

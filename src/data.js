@@ -214,7 +214,7 @@ export const products = [
     platforms: 'iOS · Android · Web',
     name: 'Attendance & Payroll Application',
     icon: './assets/icon-att.jpg',
-    text: 'A smart workforce management solution by Ozfero Digital Solutions, designed to simplify employee attendance, workforce monitoring, and payroll management for businesses.',
+    text: 'A smart workforce management solution designed to simplify employee attendance, workforce monitoring, and payroll management for businesses.',
     highlights: ['Automated Payroll Cycles', 'Real-Time Staff Roster', 'Smart Attendance Calendar'],
     shots: [
       ['./assets/a1.jpg', 'Company settings'],
@@ -227,29 +227,46 @@ export const products = [
 
 export const moments = [
   {
-    src: './assets/moment-DSC06161.jpg',
-    alt: 'Ashique P K speaking at an event with a microphone'
+    src: './assets/moment-ashique-square-4096.jpg',
+    alt: 'Ashique P K speaking at an event'
   },
   {
-    src: './assets/moment-DSC06151.jpg',
+    src: './assets/moment-ashique-square-4096-2.jpg',
+    alt: 'Ashique P K speaking into a microphone at an event'
+  },
+  {
+    src: './assets/moment-ashique-square-4096-3.jpg',
     alt: 'Ashique P K speaking on a blue-lit stage'
   },
   {
-    src: './assets/moment-DSC05835.jpg',
-    alt: 'Ashique P K holding a microphone at an event'
-  },
-  {
-    src: './assets/moment-DSC05834.jpg',
+    src: './assets/moment-ashique-square-4096-5.jpg',
     alt: 'Ashique P K presenting to an audience'
   },
   {
-    src: './assets/moment-DSC05797.jpg',
-    alt: 'Ashique P K presenting on stage at a staff meeting'
+    src: './assets/moment-ashique-square-4096-4.jpg',
+    alt: 'Ashique P K at the Our Journey, Our Vision event'
   },
-  {
-    src: './assets/moment-DSC05787.jpg',
-    alt: 'Ashique P K speaking at the Our Journey, Our Vision event'
-  }
+  // Temporarily hidden Moments photos; restore them when requested.
+  // {
+  //   src: './assets/moment-DSC06151.jpg',
+  //   alt: 'Ashique P K speaking on a blue-lit stage'
+  // },
+  // {
+  //   src: './assets/moment-DSC05835.jpg',
+  //   alt: 'Ashique P K holding a microphone at an event'
+  // },
+  // {
+  //   src: './assets/moment-DSC05834.jpg',
+  //   alt: 'Ashique P K presenting to an audience'
+  // },
+  // {
+  //   src: './assets/moment-DSC05797.jpg',
+  //   alt: 'Ashique P K presenting on stage at a staff meeting'
+  // },
+  // {
+  //   src: './assets/moment-DSC05787.jpg',
+  //   alt: 'Ashique P K speaking at the Our Journey, Our Vision event'
+  // }
 ]
 
 export const chapters = [

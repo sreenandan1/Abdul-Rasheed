@@ -24,8 +24,8 @@ const SEO_ROUTES = [
   },
   {
     slug: 'products',
-    title: 'Attendance & Payroll Application | Ozfero Digital Solutions',
-    description: 'Explore the Attendance & Payroll Application by Ozfero Digital Solutions, a workforce management solution for employee attendance, staff monitoring, and payroll.',
+    title: 'Attendance & Payroll Application',
+    description: 'Explore the Attendance & Payroll Application, a workforce management solution for employee attendance, staff monitoring, and payroll.',
     breadcrumb: 'Products',
     priority: '0.8'
   },
