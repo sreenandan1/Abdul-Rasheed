@@ -57,8 +57,6 @@ function ProductScreenRing({ product, onOpenGallery }) {
   const phoneRefs = useRef([])
   const angleRef = useRef(0)
   const dragRef = useRef(null)
-  const hoveredRef = useRef(false)
-  const resumeAfterDragRef = useRef(false)
   const suppressClickRef = useRef(false)
   const reduceMotion = useReducedMotion()
 
@@ -70,7 +68,6 @@ function ProductScreenRing({ product, onOpenGallery }) {
       if (
         lastTime &&
         !dragRef.current &&
-        (!hoveredRef.current || resumeAfterDragRef.current) &&
         !reduceMotion
       ) {
         angleRef.current -= ((time - lastTime) * 360) / 14000
@@ -103,7 +100,6 @@ function ProductScreenRing({ product, onOpenGallery }) {
     if (Math.abs(delta) > 5) drag.moved = true
     if (!drag.moved) return
 
-    resumeAfterDragRef.current = true
     suppressClickRef.current = true
     angleRef.current = drag.startAngle + delta * 0.5
     paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
@@ -128,13 +124,8 @@ function ProductScreenRing({ product, onOpenGallery }) {
       ref={stageRef}
       className="product-ring-stage"
       role="group"
-      aria-label={`${product.name} screenshots. Drag or use the arrow keys to rotate.`}
+      aria-label={`${product.name} screenshots. Rotates continuously. Drag or use the arrow keys to rotate.`}
       tabIndex={0}
-      onPointerEnter={() => { hoveredRef.current = true }}
-      onPointerLeave={() => {
-        hoveredRef.current = false
-        resumeAfterDragRef.current = false
-      }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -288,8 +279,7 @@ export function HeroSection({ onNavigate }) {
               >
                 <span className="chip-pulse-dot" aria-hidden="true" />
                 <div className="chip-copy">
-                  <strong>4 Enterprises</strong>
-                  <span>Dubai · UAE</span>
+                  <strong>Multi-business owner</strong>
                 </div>
               </motion.a>
             </motion.div>
