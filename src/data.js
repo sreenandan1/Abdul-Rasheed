@@ -271,35 +271,11 @@ export const moments = [
   }
 ]
 
-export const faqs = [
-  {
-    q: 'Who is Abdul Rasheed?',
-    a: 'Abdul Rasheed is a Dubai-based entrepreneur and executive leader serving as Founder & CEO of WE 4 V Events Dubai and Wave N Pixel Dubai, and Co-Founder of Kickform Sports Academy Dubai and Ozfero Digital Solutions.'
-  },
-  {
-    q: 'What ventures does Abdul Rasheed lead as Founder & CEO?',
-    a: 'He is the Founder & CEO of WE 4 V Events (corporate events, exhibitions, and brand activations in Dubai) and Wave N Pixel (luxury experiences and creative event production in Dubai).'
-  },
-  {
-    q: 'Which companies has Abdul Rasheed co-founded?',
-    a: 'He is Co-Founder of Kickform Sports Academy in Dubai (football coaching and player development) and Ozfero Digital Solutions (custom software, SaaS products, HRMS, attendance & payroll systems, and mobile platforms).'
-  },
-  {
-    q: 'What are the flagship digital products by Ozfero Digital Solutions?',
-    a: "Ozfero's flagship products include Ozfero Offers (a digital deals and hidden offers discovery platform in the UAE) and the Ozfero Attendance & Payroll Application (an enterprise workforce and payroll SaaS platform)."
-  },
-  {
-    q: 'How can I book a meeting or collaborate with Abdul Rasheed?',
-    a: 'You can book a meeting directly via WhatsApp using the Book a Meeting button or call +971 58 554 4961 for corporate events, luxury production, sports partnerships, or technology projects.'
-  }
-]
-
 export const chapters = [
   { id: 'top', num: '01', label: 'Intro', route: './' },
   { id: 'about', num: '02', label: 'Identity', route: './about/' },
   { id: 'companies', num: '03', label: 'Ventures', route: './ventures/' },
   { id: 'products', num: '04', label: 'Products', route: './products/' },
   { id: 'moments', num: '05', label: 'Moments', route: './moments/' },
-  { id: 'faq', num: '06', label: 'FAQ', route: './faq/' },
-  { id: 'contact', num: '07', label: 'Connect', route: './contact/' }
+  { id: 'contact', num: '06', label: 'Connect', route: './contact/' }
 ]

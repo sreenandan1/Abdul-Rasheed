@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { assetUrl, book } from '../data.js'
 import { Magnetic } from './MotionPrimitives.jsx'
@@ -18,17 +17,8 @@ export function ScrollProgress() {
 }
 
 export function ClassicHeader({ activeSection, onNavigate }) {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <header className={`classic-nav ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`classic-nav ${activeSection !== 'top' ? 'is-scrolled' : ''}`}>
       <div className="shell nav-inner">
         <a
           className="wordmark"

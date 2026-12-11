@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -17,7 +16,6 @@ import {
   associations,
   book,
   dossierFacts,
-  faqs,
   logos,
   moments,
   ozfero,
@@ -86,14 +84,13 @@ export function HeroSection({ onNavigate }) {
           style={reduce ? undefined : { x: bgX, y: bgY }}
         >
           <img
-            src={assetUrl('./assets/hero-skyline-bg.jpg')}
+            src={assetUrl('./assets/hero-dubai-night.jpg')}
             alt=""
             className="hero-ui-bg-img"
             fetchPriority="high"
             decoding="async"
           />
         </motion.div>
-        <div className="hero-ui-scrim" />
       </div>
 
       <HeroGoldDust />
@@ -645,66 +642,12 @@ export function MomentsSection({ onOpenLightbox }) {
   )
 }
 
-export function FaqSection() {
-  const [openIdx, setOpenIdx] = useState(0)
-
-  return (
-    <section className="section" id="faq">
-      <div className="shell faq-container">
-        <Reveal className="section-eyebrow">
-          <ShinyText>06 · Information</ShinyText>
-        </Reveal>
-        <h2 className="section-heading">
-          <BlurText text="Frequently Asked Questions" />
-        </h2>
-
-        <div className="faq-accordion">
-          {faqs.map((item, idx) => {
-            const isOpen = openIdx === idx
-            return (
-              <div className={`faq-row ${isOpen ? 'is-open' : ''}`} key={item.q}>
-                <button
-                  type="button"
-                  className="faq-btn"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                >
-                  <span>{item.q}</span>
-                  <span className="faq-symbol" aria-hidden="true">
-                    {isOpen ? '−' : '+'}
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: LUXE_EASE }}
-                      className="faq-panel"
-                    >
-                      <p>{item.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export function ContactSection() {
   return (
     <section className="section contact-block" id="contact">
       <div className="shell">
         <Reveal>
           <SpotlightCard className="contact-panel">
-            <span className="subtle-label">
-              <ShinyText>07 · Direct Inquiries</ShinyText>
-            </span>
             <h2>
               Let’s build something <em className="serif-accent">meaningful.</em>
             </h2>

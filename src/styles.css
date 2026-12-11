@@ -232,19 +232,42 @@ button {
    ========================================================================== */
 
 .classic-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 60;
-  border-bottom: 1px solid rgba(212, 226, 244, 0.1);
-  background: rgba(5, 10, 24, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: background 0.25s ease, border-color 0.25s ease;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s,
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .classic-nav.is-scrolled {
-  background: rgba(5, 10, 24, 0.92);
+  background: #050a18;
   border-bottom-color: rgba(234, 185, 101, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s,
+    background 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .nav-inner {
@@ -482,7 +505,7 @@ button {
   position: relative;
   z-index: 3;
   background: var(--bg);
-  min-height: calc(100svh - 74px);
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 44px 0 46px;
@@ -498,6 +521,25 @@ button {
   overflow: hidden;
 }
 
+.hero-ui-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 12, 31, 0.46) 0%,
+      rgba(4, 12, 31, 0.32) 50%,
+      rgba(4, 12, 31, 0.26) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 12, 31, 0.12) 0%,
+      transparent 36%,
+      rgba(4, 12, 31, 0.42) 100%
+    );
+}
+
 .hero-skyline-parallax {
   position: absolute;
   inset: -4%;
@@ -510,9 +552,9 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  opacity: 0.5;
+  opacity: 1;
   transform: scale(1.03);
-  filter: contrast(1.08) saturate(0.92) brightness(0.92);
+  filter: none;
   animation: skylineSlowDrift 38s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -524,16 +566,6 @@ button {
   100% {
     transform: scale(1.11) translate3d(-1.4%, -1%, 0);
   }
-}
-
-.hero-ui-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(640px circle at 24% 46%, rgba(59, 130, 246, 0.16), transparent 62%),
-    radial-gradient(620px circle at 72% 40%, rgba(234, 185, 101, 0.12), transparent 64%),
-    linear-gradient(90deg, rgba(5, 10, 24, 0.72) 0%, rgba(5, 10, 24, 0.54) 36%, rgba(5, 10, 24, 0.84) 68%, rgba(5, 10, 24, 0.94) 100%),
-    linear-gradient(180deg, rgba(5, 10, 24, 0.48) 0%, transparent 24%, transparent 68%, #050a18 100%);
 }
 
 .hero-gold-dust {
@@ -552,14 +584,17 @@ button {
 
 .hero-split-grid {
   display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
+  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-areas: "content media";
   gap: 52px;
   align-items: center;
 }
 
 .hero-media-col {
+  grid-area: media;
   position: relative;
   width: min(410px, 100%);
+  justify-self: end;
   perspective: 1100px;
 }
 
@@ -638,7 +673,7 @@ button {
 .hero-portrait-glow {
   position: absolute;
   inset: -18px;
-  border-radius: 999px 999px 32px 32px;
+  border-radius: 28px;
   background: radial-gradient(
     circle at 50% 40%,
     rgba(59, 130, 246, 0.28),
@@ -657,7 +692,7 @@ button {
 .hero-portrait-arch-ring {
   position: absolute;
   inset: -11px;
-  border-radius: 999px 999px 28px 28px;
+  border-radius: 24px;
   border: 1px solid rgba(234, 185, 101, 0.42);
   box-shadow: 0 0 28px rgba(234, 185, 101, 0.12);
   pointer-events: none;
@@ -672,8 +707,8 @@ button {
 .hero-portrait-card {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px 999px 20px 20px;
+  aspect-ratio: 1;
+  border-radius: 20px;
   overflow: hidden;
   border: 1.5px solid rgba(234, 185, 101, 0.62);
   background: #0a1228;
@@ -739,6 +774,7 @@ button {
 }
 
 .hero-content-col {
+  grid-area: content;
   min-width: 0;
 }
 
@@ -1728,8 +1764,15 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .hero-split-grid {
+    grid-template-areas:
+      "content"
+      "media";
+  }
+
   .hero-media-col {
     margin-inline: auto;
+    justify-self: center;
   }
 
   .ozfero-side {

@@ -5,7 +5,6 @@ import LightboxModal from './components/LightboxModal.jsx'
 import {
   AboutSection,
   ContactSection,
-  FaqSection,
   FooterSection,
   HeroSection,
   MomentsSection,
@@ -21,11 +20,10 @@ const SECTION_ROUTES = {
   companies: 'companies',
   products: 'products',
   moments: 'moments',
-  faq: 'faq',
   contact: 'contact'
 }
 
-const TRACKED_SECTIONS = ['top', 'about', 'companies', 'products', 'moments', 'faq', 'contact']
+const TRACKED_SECTIONS = ['top', 'about', 'companies', 'products', 'moments', 'contact']
 
 function scrollToSection(sectionId) {
   const el = document.getElementById(sectionId)
@@ -99,11 +97,10 @@ export default function App() {
         <VenturesSection />
         <ProductsSection onOpenLightbox={openLightbox} />
         <MomentsSection onOpenLightbox={openLightbox} />
-        <FaqSection />
         <ContactSection />
       </main>
 
-      <FooterSection onNavigate={handleNavigate} />
+      {/* <FooterSection onNavigate={handleNavigate} /> */}
       <MobileDock activeSection={activeSection} onNavigate={handleNavigate} />
 
       <LightboxModal
