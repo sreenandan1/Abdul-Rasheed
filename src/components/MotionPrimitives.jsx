@@ -12,22 +12,35 @@ import {
 
 export const LUXE_EASE = [0.19, 1, 0.22, 1]
 
-export function Reveal({ children, delay = 0, y = 26, className = '', as = 'div' }) {
+export function Reveal({
+  children,
+  delay = 0,
+  direction = 'left',
+  distance = 36,
+  y = 8,
+  className = '',
+  as = 'div'
+}) {
   const reduce = useReducedMotion()
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.08 })
+  const inView = useInView(ref, { once: false, amount: 0.1 })
   const M = motion[as]
 
-  const initialState = reduce ? false : { opacity: 0, y }
-  const visibleState = { opacity: 1, y: 0 }
+  const initialState = reduce
+    ? false
+    : { opacity: 0, x: direction === 'right' ? distance : -distance, y }
+  const hiddenState = reduce
+    ? { opacity: 1, x: 0, y: 0 }
+    : { opacity: 0, x: direction === 'right' ? distance : -distance, y }
+  const visibleState = { opacity: 1, x: 0, y: 0 }
 
   return (
     <M
       ref={ref}
       className={className}
       initial={initialState}
-      animate={reduce || inView ? visibleState : initialState}
-      transition={{ duration: 0.85, delay, ease: LUXE_EASE }}
+      animate={inView ? visibleState : hiddenState}
+      transition={{ duration: 1.45, delay, ease: [0.42, 0, 0.58, 1] }}
     >
       {children}
     </M>
@@ -36,12 +49,12 @@ export function Reveal({ children, delay = 0, y = 26, className = '', as = 'div'
 
 /**
  * React-Bits-style BlurText: splits text into words and animates each word
- * from soft blur + vertical offset into razor-sharp focus.
+ * from a soft blur and horizontal offset into focus.
  */
 export function BlurText({ text, className = '', delay = 0 }) {
   const reduce = useReducedMotion()
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.15 })
+  const inView = useInView(ref, { once: false, amount: 0.15 })
   const words = text.split(' ')
 
   if (reduce) {
@@ -50,18 +63,21 @@ export function BlurText({ text, className = '', delay = 0 }) {
 
   return (
     <span ref={ref} className={`blur-text ${className}`}>
-      {words.map((word, idx) => (
-        <motion.span
-          key={`${word}-${idx}`}
-          className="blur-text-word"
-          initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-          animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
-          transition={{ duration: 0.65, delay: delay + idx * 0.045, ease: LUXE_EASE }}
-        >
-          {word}
-          {idx < words.length - 1 ? '\u00A0' : ''}
-        </motion.span>
-      ))}
+      {words.map((word, idx) => {
+        const hiddenState = { opacity: 0, x: idx % 2 === 0 ? -14 : 14, filter: 'blur(8px)' }
+        return (
+          <motion.span
+            key={`${word}-${idx}`}
+            className="blur-text-word"
+            initial={hiddenState}
+            animate={inView ? { opacity: 1, x: 0, filter: 'blur(0px)' } : hiddenState}
+            transition={{ duration: 1.05, delay: delay + idx * 0.06, ease: [0.42, 0, 0.58, 1] }}
+          >
+            {word}
+            {idx < words.length - 1 ? '\u00A0' : ''}
+          </motion.span>
+        )
+      })}
     </span>
   )
 }
@@ -385,7 +401,7 @@ export function ScrollManifesto({ text }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 86%', 'end 52%']
+    offset: ['start 100%', 'end 20%']
   })
   const words = text.split(' ')
 

@@ -10,22 +10,22 @@ const SITE_URL = rawSiteUrl.endsWith('/') ? rawSiteUrl : `${rawSiteUrl}/`
 const SEO_ROUTES = [
   {
     slug: 'about',
-    title: 'About Abdul Rasheed | Founder & CEO (WE 4 V Events, Wave N Pixel) & Co-Founder',
-    description: 'Learn about Abdul Rasheed — Dubai-based entrepreneur, Founder & CEO of WE 4 V Events and Wave N Pixel, and Co-Founder of Kickform Sports Academy and Ozfero Digital Solutions.',
+    title: 'About Abdul Rasheed | Founder & CEO (WE4V Events LLC, Wave N Pixel Events Management)',
+    description: 'Learn about Abdul Rasheed — Dubai-based event and project management leader with over six years of leadership experience, Founder & CEO of WE4V Events LLC and Wave N Pixel Events Management.',
     breadcrumb: 'About',
     priority: '0.9'
   },
   {
     slug: 'ventures',
-    title: 'Companies & Ventures | WE 4 V Events, Wave N Pixel, Kickform & Ozfero',
-    description: 'Explore Abdul Rasheed’s ventures in Dubai: WE 4 V Events, Wave N Pixel, Kickform Sports Academy, and Ozfero Digital Solutions.',
+    title: 'Companies & Ventures | WE4V Events LLC, Wave N Pixel Events Management, Kickform & Ozfero',
+    description: 'Explore Abdul Rasheed’s Dubai ventures: WE4V Events LLC, Wave N Pixel Events Management, Kickform Sports Academy, and Ozfero Digital Solutions.',
     breadcrumb: 'Companies & Ventures',
     priority: '0.9'
   },
   {
     slug: 'products',
-    title: 'Products by Ozfero | Ozfero Offers & Attendance Payroll App',
-    description: 'Discover digital products built by Ozfero Digital Solutions: Ozfero Offers deals discovery platform and the smart Attendance & Payroll workforce management app.',
+    title: 'Attendance & Payroll Application | Ozfero Digital Solutions',
+    description: 'Explore the Attendance & Payroll Application by Ozfero Digital Solutions, a workforce management solution for employee attendance, staff monitoring, and payroll.',
     breadcrumb: 'Products',
     priority: '0.8'
   },
@@ -46,7 +46,7 @@ const SEO_ROUTES = [
   {
     slug: 'contact',
     title: 'Contact & Book a Meeting | Abdul Rasheed (Dubai, UAE)',
-    description: 'Connect with Abdul Rasheed for corporate events, luxury production, sports partnerships, or software projects. Call +971 58 554 4961 or book via WhatsApp.',
+    description: 'Connect with Abdul Rasheed for corporate events, event production, sports partnerships, or software projects. Call +971 58 593 3958 or book via WhatsApp.',
     breadcrumb: 'Contact',
     priority: '0.8'
   }

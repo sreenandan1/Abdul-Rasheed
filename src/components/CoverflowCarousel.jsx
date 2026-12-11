@@ -1,40 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-const SAMPLE_CARDS = [
-  {
-    id: 'team',
-    number: '01',
-    title: 'Dubai Run',
-    text: 'Leading the Ozfero team along Sheikh Zayed Road.',
-    gradient: 'linear-gradient(145deg, #163c65 0%, #116c78 52%, #d39546 100%)'
-  },
-  {
-    id: 'podcast',
-    number: '02',
-    title: 'In Conversation',
-    text: 'Sharing ideas on entrepreneurship, technology, and growth.',
-    gradient: 'linear-gradient(145deg, #29204b 0%, #754a76 55%, #c88755 100%)'
-  },
-  {
-    id: 'exhibition',
-    number: '03',
-    title: 'Global Expos',
-    text: 'Connecting with partners and pioneers at international exhibitions.',
-    gradient: 'linear-gradient(145deg, #102d43 0%, #18727a 55%, #b88d55 100%)'
-  },
-  {
-    id: 'community',
-    number: '04',
-    title: 'Dubai Fitness Challenge',
-    text: 'Building community through sport, movement, and shared ambition.',
-    gradient: 'linear-gradient(145deg, #14344b 0%, #317965 52%, #c18b43 100%)'
-  }
-]
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 export default function CoverflowCarousel({
-  cards = SAMPLE_CARDS,
+  cards,
   label = 'Moments and highlights'
 }) {
   const stageRef = useRef(null)
@@ -212,13 +181,12 @@ export default function CoverflowCarousel({
               data-card-index={index}
               className={`coverflow-card ${index === selectedIndex ? 'is-active' : ''}`}
               style={{
-                '--card-gradient': card.gradient,
                 transform: `translateX(-50%) translateY(-50%) translateZ(-${radius}px) rotateY(${angle}deg) translateZ(${radius}px) scale(${scale})`,
                 opacity: index === selectedIndex ? 1 : 0.55,
                 filter: `brightness(${index === selectedIndex ? 1 : 0.6})`,
                 zIndex: Math.round(100 - distance * 20)
               }}
-              aria-label={`${card.number}. ${card.title}. ${card.text}`}
+              aria-label={card.alt || `Moment photo ${index + 1}`}
               aria-current={index === selectedIndex ? 'true' : undefined}
               onClick={(event) => {
                 if (event.detail === 0) goTo(index)
@@ -228,15 +196,10 @@ export default function CoverflowCarousel({
                 <img
                   className="coverflow-card-image"
                   src={card.src}
-                  alt={card.alt || card.title}
+                  alt=""
                   draggable="false"
                 />
               )}
-              <span className="coverflow-card-copy">
-                <span className="coverflow-number">{card.number}</span>
-                <span className="coverflow-title">{card.title}</span>
-                <span className="coverflow-text">{card.text}</span>
-              </span>
             </button>
           )
         })}
@@ -244,8 +207,6 @@ export default function CoverflowCarousel({
 
       <style>{`
         .coverflow {
-          --cf-text: #fbf8f2;
-          --cf-muted: rgba(251, 248, 242, 0.82);
           width: 100%;
         }
 
@@ -271,8 +232,6 @@ export default function CoverflowCarousel({
           position: absolute;
           top: 50%;
           left: 50%;
-          display: flex;
-          align-items: flex-end;
           /* Tweak the card width and height at the phone and desktop breakpoints. */
           width: min(72%, 340px);
           height: 340px;
@@ -280,11 +239,8 @@ export default function CoverflowCarousel({
           overflow: hidden;
           border: 1px solid rgba(255, 255, 255, 0.24);
           border-radius: 26px;
-          background: var(--card-gradient);
+          background: #070e20;
           box-shadow: 0 28px 55px rgba(0, 0, 0, 0.48);
-          color: var(--cf-text);
-          font-family: inherit;
-          text-align: left;
           cursor: grab;
           transform-style: preserve-3d;
           backface-visibility: hidden;
@@ -296,23 +252,13 @@ export default function CoverflowCarousel({
             filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .coverflow-card::before {
-          position: absolute;
-          inset: 0;
-          z-index: 1;
-          background:
-            linear-gradient(180deg, transparent 26%, rgba(3, 8, 20, 0.18) 49%, rgba(3, 8, 20, 0.86) 100%),
-            radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.24), transparent 42%);
-          content: '';
-        }
-
         .coverflow-card-image {
           position: absolute;
           inset: 0;
           z-index: 0;
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           object-position: center;
           pointer-events: none;
         }
@@ -324,36 +270,6 @@ export default function CoverflowCarousel({
 
         .coverflow-card:active {
           cursor: grabbing;
-        }
-
-        .coverflow-card-copy {
-          position: relative;
-          z-index: 2;
-          display: grid;
-          gap: 10px;
-          width: 100%;
-          padding: 28px;
-        }
-
-        .coverflow-number {
-          color: rgba(255, 255, 255, 0.78);
-          font-size: 0.75rem;
-          font-weight: 700;
-          letter-spacing: 0.18em;
-        }
-
-        .coverflow-title {
-          color: var(--cf-text);
-          font-size: 28px;
-          font-weight: 600;
-          line-height: 1.08;
-        }
-
-        .coverflow-text {
-          max-width: 34ch;
-          color: var(--cf-muted);
-          font-size: 0.95rem;
-          line-height: 1.55;
         }
 
         .coverflow.is-dragging .coverflow-card {
@@ -370,16 +286,6 @@ export default function CoverflowCarousel({
             width: min(34%, 380px);
             height: 420px;
           }
-        }
-
-        @media (prefers-color-scheme: light) {
-          .coverflow {
-            --cf-text: #fffdf9;
-            --cf-muted: rgba(255, 253, 249, 0.88);
-            --cf-control-bg: rgba(255, 255, 255, 0.92);
-            --cf-control-border: rgba(62, 76, 96, 0.24);
-          }
-
         }
 
         @media (prefers-reduced-motion: reduce) {

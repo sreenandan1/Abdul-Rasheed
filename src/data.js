@@ -18,8 +18,8 @@ export function assetUrl(path) {
 }
 
 export const book =
-  'https://wa.me/971585544961?text=Hi%20Abdul%20Rasheed%2C%20I%27d%20like%20to%20book%20a%20meeting.'
-export const phone = '+971 58 554 4961'
+  'https://wa.me/971585933958?text=Hi%20Abdul%20Rasheed%2C%20I%27d%20like%20to%20book%20a%20meeting.'
+export const phone = '+971 58 593 3958'
 
 export const roles = [
   'Founder & CEO — WE 4 V Events',
@@ -72,30 +72,30 @@ export const heroVentureGroups = [
 ]
 
 export const statement =
-  'Dubai-based entrepreneur and executive leader driving high-impact ventures across experiential events, creative production, sports development, and enterprise technology.'
+  'I lead event, creative production, sports, and technology ventures in Dubai, with a focus on thoughtful planning and experiences that leave a lasting impression.'
 
 export const aboutText =
-  'I am Abdul Rasheed, a UAE-based entrepreneur and business leader building multi-sector enterprises across Dubai’s live events, creative media, sports, and digital technology landscapes.'
+  'With over six years of leadership experience in event and project management, I lead WE4V Events and Wave N Pixel Events in Dubai, UAE.'
 
 export const aboutP2 =
-  'As Founder & CEO of WE 4 V Events Dubai and Wave N Pixel Dubai, I lead executive strategy, large-scale corporate exhibitions, and luxury experiential production across the UAE.'
+  'WE4V Events LLC manages and produces live events, conferences, exhibitions, and experiential marketing campaigns. Our in-house capabilities include audio, video, ambience and lighting, rigging and trussing, streaming and recording, registration, and access control.'
 
 export const aboutP3 =
-  'As Co-Founder of Kickform Sports Academy Dubai and Ozfero Digital Solutions, I partner with visionary teams to elevate youth sports development and engineer scalable SaaS and business automation platforms.'
+  'Wave N Pixel Events Management creates immersive experiences that connect with audiences and elevate brands. With more than ten years of company experience, the team brings creativity, precision, and client-focused service to corporate, private, and cultural events.'
 
 export const aboutQuote =
-  'Great ventures are built at the intersection of disciplined execution, creative ambition, and partnerships that endure.'
+  'Every event should bring a client’s vision to life through thoughtful planning, excellent execution, and memorable experiences.'
 
 export const aboutExtra = `${aboutP2} ${aboutP3}`
 
 export const dossierFacts = [
   { label: 'Headquarters', value: 'Dubai, UAE', sub: '25.2048° N · 55.2708° E' },
-  { label: 'Founder & CEO', value: 'WE 4 V Events & Wave N Pixel', sub: 'Events & Creative Production' },
+  { label: 'Founder & CEO', value: 'WE4V Events LLC & Wave N Pixel Events Management', sub: 'Events & Creative Production' },
   { label: 'Co-Founder', value: 'Kickform & Ozfero', sub: 'Sports & Digital Technology' }
 ]
 
 export const associatedPartners = [
-  { name: 'Ashique P K', role: 'Co-Founder & MD, Ozfero', initials: 'AP', image: './assets/hero-new.jpg' },
+  { name: 'Ashique P K', role: 'Associated Partner', initials: 'AP', image: './assets/hero-new.jpg' },
   { name: 'Noufal Muhammed', role: 'Associated Partner', initials: 'NM', image: './assets/partner-noufal-muhammed.jpg' },
   { name: 'Najad Abdul Salam', role: 'Associated Partner', initials: 'NA', image: './assets/partner-najad-abdul-salam.jpg' },
   { name: 'Omar Salih', role: 'Associated Partner', initials: 'OS' },
@@ -119,8 +119,8 @@ export const pillars = [
 ]
 
 export const logos = [
-  { name: 'WE 4 V Events', src: './assets/logo-weav.jpg', url: 'https://we4vevents.com/' },
-  { name: 'Wave N Pixel', src: './assets/logo-wave.jpg', url: 'https://wavenpixel.com/' },
+  { name: 'WE4V Events LLC', src: './assets/logo-weav.jpg', url: 'https://we4vevents.com/' },
+  { name: 'Wave N Pixel Events Management', src: './assets/logo-wave.jpg', url: 'https://wavenpixel.com/' },
   { name: 'Kickform Sports Academy', src: './assets/logo-kick.jpg', url: 'https://kickformuae.com/' },
   { name: 'Ozfero Digital Solutions', src: './assets/logo-ozfero.png', url: 'https://ozfero.com/' }
 ]
@@ -151,38 +151,40 @@ export const ozfero = {
     'Digital Solutions for Businesses'
   ],
   flagship:
-    'Ozfero Offers. A digital deals and offers platform connecting businesses with customers and helping users discover savings and exclusive offers.'
+    'Attendance & Payroll Application. A workforce management solution for employee attendance, staff monitoring, and payroll.'
 }
 
 export const associations = [
   {
     num: '01',
-    name: 'WE 4 V Events',
+    name: 'WE4V Events LLC',
     url: 'https://we4vevents.com/',
     place: 'Dubai, UAE',
     role: 'Founder & CEO',
-    badge: 'Events & Exhibitions',
+    badge: 'Event Management & Production',
     logo: './assets/logo-weav.jpg',
-    text: 'Founded and led as CEO in Dubai, delivering end-to-end corporate events, exhibitions, executive summits, and large-scale brand activations.',
+    text: 'A Dubai-based event management and production company delivering live events, conferences, exhibitions, experiential marketing, and spatial design.',
     services: [
-      'Corporate Events & Exhibitions',
-      'Executive Event Strategy',
-      'End-to-End Operations & Production'
+      'Live Events, Conferences & Exhibitions',
+      'Experiential Marketing & Spatial Design',
+      'Audio, Video, Ambience & Lighting',
+      'Rigging, Streaming & Event Technology'
     ]
   },
   {
     num: '02',
-    name: 'Wave N Pixel',
+    name: 'Wave N Pixel Events Management',
     url: 'https://wavenpixel.com/',
     place: 'Dubai, UAE',
     role: 'Founder & CEO',
-    badge: 'Luxury Experiences',
+    badge: 'Creative Event Experiences',
     logo: './assets/logo-wave.jpg',
-    text: 'Founded and led as CEO in Dubai, crafting luxury private experiences, bespoke event production, and high-impact visual storytelling.',
+    text: 'A premier Dubai event management company with more than ten years of experience, focused on creativity, precision, and client service. The team creates immersive events that resonate with audiences and elevate brands.',
     services: [
-      'Premium Event Experiences',
-      'Bespoke Production & Execution',
-      'Luxury & Private Events'
+      'Corporate & Brand Experiences',
+      'Creative Event Planning',
+      'Production & Event Execution',
+      'Private & Immersive Events'
     ]
   },
   {
@@ -206,24 +208,8 @@ export const companies = associations
 
 export const products = [
   {
-    id: 'offers',
-    num: '01',
-    category: 'Consumer & Retail Platform',
-    platforms: 'iOS · Android · Web',
-    name: 'Ozfero Offers',
-    icon: './assets/icon-offers.jpg',
-    text: 'A digital deals and offers discovery platform developed by Ozfero Digital Solutions in the UAE. It connects businesses with customers through a centralised platform where users can discover exclusive deals, discounts, promotions, and hidden offers from local businesses.',
-    highlights: ['Location-Based Deal Discovery', 'Interactive Restaurant Reels', 'Loyalty Points & QR Redemption'],
-    shots: [
-      ['./assets/o1.jpg', 'Offers home screen'],
-      ['./assets/o2.jpg', 'Reels with a restaurant offer'],
-      ['./assets/o3.jpg', 'Points and giveaways'],
-      ['./assets/o4.jpg', 'Redeem with your QR']
-    ]
-  },
-  {
     id: 'attendance',
-    num: '02',
+    num: '01',
     category: 'Enterprise Workforce SaaS',
     platforms: 'iOS · Android · Web',
     name: 'Attendance & Payroll Application',
@@ -241,33 +227,28 @@ export const products = [
 
 export const moments = [
   {
-    src: './assets/moment-team.jpg',
-    tag: 'Team Ozfero',
-    title: 'Dubai Run on Sheikh Zayed Road',
-    subtitle: "Leading the Ozfero Digital Solutions team across Dubai's iconic skyline",
-    alt: 'Ozfero team in branded sports jerseys on Sheikh Zayed Road Dubai',
-    featured: true
+    src: './assets/moment-DSC06161.jpg',
+    alt: 'Ashique P K speaking at an event with a microphone'
   },
   {
-    src: './assets/pod.jpg',
-    tag: 'Studio & Voice',
-    title: 'Podcast & Entrepreneurship Dialogue',
-    subtitle: 'Conversations on technology innovation, leadership, and global business growth',
-    alt: 'Studio podcast interview on entrepreneurship and technology'
+    src: './assets/moment-DSC06151.jpg',
+    alt: 'Ashique P K speaking on a blue-lit stage'
   },
   {
-    src: './assets/fair1.jpg',
-    tag: 'Global Expos',
-    title: 'International Tech Exhibition',
-    subtitle: 'Engaging with global partners, clients, and industry pioneers at trade fairs',
-    alt: 'Business discussions at an international exhibition booth'
+    src: './assets/moment-DSC05835.jpg',
+    alt: 'Ashique P K holding a microphone at an event'
   },
   {
-    src: './assets/moment-run.jpg',
-    tag: 'Community',
-    title: 'Dubai Fitness Challenge',
-    subtitle: "Representing Ozfero Digital Solutions with pride at Dubai's flagship fitness event",
-    alt: 'Ozfero Puma jersey at Dubai Fitness Challenge with Dubai skyline in the background'
+    src: './assets/moment-DSC05834.jpg',
+    alt: 'Ashique P K presenting to an audience'
+  },
+  {
+    src: './assets/moment-DSC05797.jpg',
+    alt: 'Ashique P K presenting on stage at a staff meeting'
+  },
+  {
+    src: './assets/moment-DSC05787.jpg',
+    alt: 'Ashique P K speaking at the Our Journey, Our Vision event'
   }
 ]
 
