@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   motion,
   useMotionValue,
@@ -39,6 +39,97 @@ import {
   ShinyText,
   SpotlightCard
 } from './MotionPrimitives.jsx'
+import CoverflowCarousel from './CoverflowCarousel.jsx'
+
+function MobileCarousel({ children, className, label, count, autoAdvanceMs = 4200 }) {
+  const carouselRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (count < 2) return undefined
+
+    const mediaQuery = window.matchMedia('(max-width: 720px)')
+    if (!mediaQuery.matches || paused) return undefined
+
+    const timerId = window.setInterval(() => {
+      const carousel = carouselRef.current
+      if (!carousel) return
+      const nextIndex = (activeIndex + 1) % count
+      const item = carousel.children[nextIndex]
+      if (item) {
+        carousel.scrollTo({
+          left: item.offsetLeft - (carousel.clientWidth - item.clientWidth) / 2,
+          behavior: 'smooth'
+        })
+      }
+    }, autoAdvanceMs)
+
+    return () => window.clearInterval(timerId)
+  }, [activeIndex, count, autoAdvanceMs, paused])
+
+  const goTo = (index) => {
+    const carousel = carouselRef.current
+    if (!carousel) return
+    const item = carousel.children[index]
+    if (!item) return
+    carousel.scrollTo({
+      left: item.offsetLeft - (carousel.clientWidth - item.clientWidth) / 2,
+      behavior: 'smooth'
+    })
+  }
+
+  const handleScroll = () => {
+    const carousel = carouselRef.current
+    if (!carousel) return
+    const center = carousel.scrollLeft + carousel.clientWidth / 2
+    let closestIndex = 0
+    let closestDistance = Number.POSITIVE_INFINITY
+
+    Array.from(carousel.children).forEach((item, index) => {
+      const itemCenter = item.offsetLeft + item.clientWidth / 2
+      const distance = Math.abs(center - itemCenter)
+      if (distance < closestDistance) {
+        closestDistance = distance
+        closestIndex = index
+      }
+    })
+
+    setActiveIndex(closestIndex)
+  }
+
+  return (
+    <div className="mobile-carousel">
+      <div
+        ref={carouselRef}
+        className={className}
+        role="region"
+        aria-label={label}
+        onScroll={handleScroll}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+      >
+        {children}
+      </div>
+      <div className="mobile-carousel-dots" role="group" aria-label={`Choose ${label}`}>
+        {Array.from({ length: count }, (_, index) => (
+          <button
+            key={index}
+            type="button"
+            className={index === activeIndex ? 'is-active' : ''}
+            aria-label={`Go to ${label} item ${index + 1}`}
+            aria-current={index === activeIndex ? 'true' : undefined}
+            onClick={() => goTo(index)}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function HeroSection({ onNavigate }) {
   const heroRef = useRef(null)
@@ -448,7 +539,11 @@ export function VenturesSection() {
             </Reveal>
           </div>
 
-          <div className="associations-three-col">
+          <MobileCarousel
+            className="associations-three-col"
+            label="Founded and co-founded enterprises"
+            count={associations.length}
+          >
             {associations.map((a, idx) => (
               <Reveal key={a.name} delay={idx * 0.08}>
                 <SpotlightCard className="assoc-card">
@@ -486,7 +581,7 @@ export function VenturesSection() {
                 </SpotlightCard>
               </Reveal>
             ))}
-          </div>
+          </MobileCarousel>
         </div>
 
         {/* Associated Partners */}
@@ -496,7 +591,12 @@ export function VenturesSection() {
               Associated Partners &amp; Key Collaborators
             </Reveal>
           </div>
-          <div className="partners-grid">
+          <MobileCarousel
+            className="partners-grid"
+            label="Associated partners"
+            count={associatedPartners.length}
+            autoAdvanceMs={3200}
+          >
             {associatedPartners.map((p, idx) => (
               <Reveal key={p.name} delay={idx * 0.05}>
                 <div className="partner-tile">
@@ -514,7 +614,7 @@ export function VenturesSection() {
                 </div>
               </Reveal>
             ))}
-          </div>
+          </MobileCarousel>
         </div>
       </div>
     </section>
@@ -566,7 +666,11 @@ export function ProductsSection({ onOpenLightbox }) {
                   <p>{product.text}</p>
                 </div>
 
-                <div className="product-screens">
+                <MobileCarousel
+                  className="product-screens"
+                  label={`${product.name} screens`}
+                  count={product.shots.length}
+                >
                   {product.shots.map(([src, alt], idx) => (
                     <button
                       key={src}
@@ -581,7 +685,7 @@ export function ProductsSection({ onOpenLightbox }) {
                       <span className="screen-caption">{alt}</span>
                     </button>
                   ))}
-                </div>
+                </MobileCarousel>
               </SpotlightCard>
             </Reveal>
           ))}
@@ -591,15 +695,7 @@ export function ProductsSection({ onOpenLightbox }) {
   )
 }
 
-export function MomentsSection({ onOpenLightbox }) {
-  const items = moments.map((m) => ({
-    src: assetUrl(m.src),
-    alt: m.alt,
-    title: m.title,
-    subtitle: m.subtitle,
-    tag: m.tag
-  }))
-
+export function MomentsSection() {
   return (
     <section className="section" id="moments">
       <div className="shell">
@@ -617,26 +713,16 @@ export function MomentsSection({ onOpenLightbox }) {
           </Reveal>
         </div>
 
-        <div className="moments-grid">
-          {moments.map((m, idx) => (
-            <Reveal key={m.src} delay={idx * 0.07}>
-              <button
-                type="button"
-                className="moment-card"
-                onClick={() => onOpenLightbox(items, idx)}
-                aria-label={`View ${m.title}`}
-              >
-                <ParallaxFrame src={assetUrl(m.src)} alt={m.alt} className="moment-img" />
-                <div className="moment-overlay" />
-                <div className="moment-caption">
-                  <span className="moment-tag">{m.tag}</span>
-                  <h3>{m.title}</h3>
-                  <p>{m.subtitle}</p>
-                </div>
-              </button>
-            </Reveal>
-          ))}
-        </div>
+        <CoverflowCarousel
+          cards={moments.map((moment, index) => ({
+            id: `moment-${index}`,
+            number: String(index + 1).padStart(2, '0'),
+            title: moment.title,
+            text: moment.subtitle,
+            src: assetUrl(moment.src),
+            alt: moment.alt
+          }))}
+        />
       </div>
     </section>
   )

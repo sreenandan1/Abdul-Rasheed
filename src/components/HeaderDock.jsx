@@ -16,9 +16,9 @@ export function ScrollProgress() {
   return <motion.div className="scroll-hairline" style={{ scaleX }} aria-hidden="true" />
 }
 
-export function ClassicHeader({ activeSection, onNavigate }) {
+export function ClassicHeader({ activeSection, heroVisible, onNavigate }) {
   return (
-    <header className={`classic-nav ${activeSection !== 'top' ? 'is-scrolled' : ''}`}>
+    <header className={`classic-nav ${heroVisible ? 'is-hero' : ''}`}>
       <div className="shell nav-inner">
         <a
           className="wordmark"

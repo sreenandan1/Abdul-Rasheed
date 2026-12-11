@@ -227,6 +227,10 @@ button {
   transition: opacity 0.25s linear;
 }
 
+.ambient-stage.is-visible {
+  opacity: 1;
+}
+
 /* ==========================================================================
    CLASSIC NAVBAR
    ========================================================================== */
@@ -237,37 +241,37 @@ button {
   left: 0;
   right: 0;
   z-index: 60;
-  border-bottom: 1px solid transparent;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-100%);
-  pointer-events: none;
+  border-bottom: 1px solid rgba(234, 185, 101, 0.2);
+  background: rgba(5, 10, 24, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0s linear 0.25s,
     background 0.25s ease,
     border-color 0.25s ease;
 }
 
-.classic-nav.is-scrolled {
-  background: #050a18;
-  border-bottom-color: rgba(234, 185, 101, 0.22);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0s,
-    background 0.25s ease,
-    border-color 0.25s ease;
+.classic-nav.is-hero {
+  border-bottom-color: rgba(184, 132, 51, 0.42);
+  background: #022659;
+}
+
+.classic-nav.is-hero .wordmark {
+  color: #f8f6f0;
+}
+
+.classic-nav.is-hero .wordmark .serif-accent {
+  background: none;
+  color: #eab965;
+  -webkit-text-fill-color: #eab965;
+}
+
+.classic-nav.is-hero .nav-link {
+  color: #e2e8f0;
+}
+
+.classic-nav.is-hero .nav-link:hover,
+.classic-nav.is-hero .nav-link.is-active {
+  color: #f8deaa;
 }
 
 .nav-inner {
@@ -508,7 +512,7 @@ button {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 44px 0 46px;
+  padding: 98px 0 46px;
   overflow: hidden;
   border-bottom: 1px solid rgba(212, 226, 244, 0.16);
 }
@@ -1756,6 +1760,30 @@ button {
    RESPONSIVE
    ========================================================================== */
 
+.mobile-carousel-dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mobile-carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(212, 226, 244, 0.42);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.mobile-carousel-dots button.is-active {
+  width: 24px;
+  background: #eab965;
+}
+
 @media (max-width: 1020px) {
   .hero-split-grid,
   .about-grid,
@@ -1802,7 +1830,7 @@ button {
 
   .hero {
     min-height: auto;
-    padding: 34px 0 40px;
+    padding: 98px 0 40px;
   }
 
   .hero-split-grid {
@@ -1838,6 +1866,72 @@ button {
 
   .classic-footer {
     padding-bottom: 100px;
+  }
+
+  /* Mobile-only horizontal carousels */
+  .associations-three-col {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .associations-three-col::-webkit-scrollbar,
+  .product-screens::-webkit-scrollbar,
+  .partners-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .associations-three-col > * {
+    scroll-snap-align: center;
+  }
+
+  .assoc-card {
+    min-height: 100%;
+  }
+
+  .product-screens {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 58%;
+    gap: 12px;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .partners-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 12px;
+    margin-inline: -12px;
+    padding-inline: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .partners-grid > * {
+    scroll-snap-align: center;
+  }
+
+  .product-screens > .screen-btn {
+    scroll-snap-align: center;
+  }
+
+  .mobile-carousel-dots {
+    display: flex;
   }
 }
 

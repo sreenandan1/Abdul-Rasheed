@@ -12,52 +12,21 @@ import {
 
 export const LUXE_EASE = [0.19, 1, 0.22, 1]
 
-export function Reveal({ children, delay = 0, y = 26, blur = true, className = '', as = 'div' }) {
+export function Reveal({ children, delay = 0, y = 26, className = '', as = 'div' }) {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, amount: 0.08 })
-  const [shown, setShown] = useState(false)
   const M = motion[as]
 
-  useEffect(() => {
-    if (shown || inView || reduce) {
-      if (!shown) setShown(true)
-      return
-    }
-    let rafId = 0
-    const check = () => {
-      rafId = 0
-      const el = ref.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
-        setShown(true)
-      }
-    }
-    const schedule = () => {
-      if (!rafId) rafId = requestAnimationFrame(check)
-    }
-    check()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule, { passive: true })
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [shown, inView, reduce])
-
-  const initialState = reduce
-    ? false
-    : { opacity: 0, y, filter: blur ? 'blur(6px)' : 'blur(0px)' }
-  const visibleState = { opacity: 1, y: 0, filter: 'blur(0px)' }
+  const initialState = reduce ? false : { opacity: 0, y }
+  const visibleState = { opacity: 1, y: 0 }
 
   return (
     <M
       ref={ref}
       className={className}
       initial={initialState}
-      animate={reduce || shown ? visibleState : initialState}
+      animate={reduce || inView ? visibleState : initialState}
       transition={{ duration: 0.85, delay, ease: LUXE_EASE }}
     >
       {children}

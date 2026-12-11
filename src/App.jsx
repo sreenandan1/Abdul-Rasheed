@@ -32,6 +32,7 @@ function scrollToSection(sectionId) {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('top')
+  const [heroVisible, setHeroVisible] = useState(true)
   const [lightbox, setLightbox] = useState({ items: [], index: null })
 
   const handleNavigate = useCallback((e, sectionId, routePath) => {
@@ -69,6 +70,9 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => {
+      const hero = document.getElementById('top')
+      setHeroVisible(Boolean(hero && hero.getBoundingClientRect().bottom > 74))
+
       const marker = window.scrollY + window.innerHeight * 0.34
       for (let i = TRACKED_SECTIONS.length - 1; i >= 0; i--) {
         const el = document.getElementById(TRACKED_SECTIONS[i])
@@ -88,7 +92,7 @@ export default function App() {
       <ScrollProgress />
       <AmbientBackdrop />
 
-      <ClassicHeader activeSection={activeSection} onNavigate={handleNavigate} />
+      <ClassicHeader activeSection={activeSection} heroVisible={heroVisible} onNavigate={handleNavigate} />
 
       <main className="main-stage">
         <HeroSection onNavigate={handleNavigate} />
@@ -96,7 +100,7 @@ export default function App() {
         <AboutSection />
         <VenturesSection />
         <ProductsSection onOpenLightbox={openLightbox} />
-        <MomentsSection onOpenLightbox={openLightbox} />
+        <MomentsSection />
         <ContactSection />
       </main>
 

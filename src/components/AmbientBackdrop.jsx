@@ -1,59 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import MoltenMetal from './MoltenMetal.jsx'
 
 /**
- * Post-Hero animated background powered by React Bits <MoltenMetal />.
- * Strictly clipped & faded below the Hero (#top) boundary so the Hero skyline
- * backdrop remains clean, and <MoltenMetal /> ignites right as you scroll past it.
+ * Starts the animated background after the opaque hero begins leaving the viewport.
  */
 export default function AmbientBackdrop() {
-  const stageRef = useRef(null)
   const [hasEnteredPostHero, setHasEnteredPostHero] = useState(false)
   const [heroCoversViewport, setHeroCoversViewport] = useState(true)
 
   useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
+    const hero = document.getElementById('top')
+    if (!hero) {
+      setHasEnteredPostHero(true)
+      setHeroCoversViewport(false)
+      return undefined
+    }
 
-    const syncHeroMask = () => {
-      const height = window.innerHeight || 900
-      const hero = document.getElementById('top')
-      if (!hero) {
-        stage.style.clipPath = 'inset(0px 0px 0px 0px)'
-        stage.style.webkitClipPath = 'inset(0px 0px 0px 0px)'
-        stage.style.opacity = '1'
-        setHasEnteredPostHero(true)
-        setHeroCoversViewport(false)
-        return
-      }
-
-      const rect = hero.getBoundingClientRect()
-      const clipTop = Math.max(0, Math.round(rect.bottom))
-      const clipValue = `inset(${clipTop}px 0px 0px 0px)`
-      stage.style.clipPath = clipValue
-      stage.style.webkitClipPath = clipValue
-
-      const visibleHeight = Math.max(0, height - clipTop)
-      const revealAlpha = Math.min(1, visibleHeight / Math.max(160, height * 0.24))
-      stage.style.opacity = revealAlpha.toFixed(3)
-
-      const covered = clipTop >= height
+    const observer = new IntersectionObserver(([entry]) => {
+      const covered = entry.isIntersecting && entry.intersectionRatio >= 0.999
       setHeroCoversViewport(covered)
       if (!covered) setHasEnteredPostHero(true)
-    }
+    }, { threshold: [0, 1] })
 
-    syncHeroMask()
-    window.addEventListener('scroll', syncHeroMask, { passive: true })
-    window.addEventListener('resize', syncHeroMask, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', syncHeroMask)
-      window.removeEventListener('resize', syncHeroMask)
-    }
+    observer.observe(hero)
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <div ref={stageRef} className="ambient-stage" aria-hidden="true">
+    <div className={`ambient-stage ${hasEnteredPostHero ? 'is-visible' : ''}`} aria-hidden="true">
       {hasEnteredPostHero && (
         <MoltenMetal
           colors={['#071436', '#163B8C', '#2563EB', '#C89B4B']}
@@ -61,7 +35,7 @@ export default function AmbientBackdrop() {
           backgroundColor="transparent"
           speed={0.32}
           scale={4}
-          detail={3}
+          detail={2}
           glow={1.3}
           thickness={1}
           haze={0.62}
@@ -71,7 +45,7 @@ export default function AmbientBackdrop() {
           mouseInteraction
           flareOnClick
           paused={heroCoversViewport}
-          dpr={1.75}
+          dpr={1.25}
         />
       )}
     </div>
