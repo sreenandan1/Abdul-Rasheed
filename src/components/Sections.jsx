@@ -242,14 +242,6 @@ export function HeroSection({ onNavigate }) {
             >
               <div className="hero-portrait-swing">
                 <motion.div
-                  className="hero-portrait-arch-ring"
-                  aria-hidden="true"
-                  initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 1.9, delay: 0.3, ease: LUXE_EASE }}
-                />
-
-                <motion.div
                   className="hero-portrait-card"
                   initial={
                     reduce
