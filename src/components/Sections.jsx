@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   motion,
   useMotionValue,
@@ -38,6 +38,136 @@ import {
   SpotlightCard
 } from './MotionPrimitives.jsx'
 import CoverflowCarousel from './CoverflowCarousel.jsx'
+
+function paintProductRing(ring, phones, angle) {
+  if (!ring) return
+
+  ring.style.transform = `rotateY(${-angle}deg)`
+  phones.forEach((phone, index) => {
+    if (!phone) return
+    const orientation = ((index * 90 - angle) % 360 + 360) % 360
+    const facing = (1 + Math.cos((orientation * Math.PI) / 180)) / 2
+    phone.style.filter = `brightness(${0.5 + facing * 0.5}) blur(${(1 - facing) * 1.2}px)`
+  })
+}
+
+function ProductScreenRing({ product, onOpenGallery }) {
+  const stageRef = useRef(null)
+  const ringRef = useRef(null)
+  const phoneRefs = useRef([])
+  const angleRef = useRef(0)
+  const dragRef = useRef(null)
+  const hoveredRef = useRef(false)
+  const resumeAfterDragRef = useRef(false)
+  const suppressClickRef = useRef(false)
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    let frame = 0
+    let lastTime = 0
+
+    const animate = (time) => {
+      if (
+        lastTime &&
+        !dragRef.current &&
+        (!hoveredRef.current || resumeAfterDragRef.current) &&
+        !reduceMotion
+      ) {
+        angleRef.current -= ((time - lastTime) * 360) / 14000
+      }
+      lastTime = time
+      paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
+      frame = window.requestAnimationFrame(animate)
+    }
+
+    frame = window.requestAnimationFrame(animate)
+    return () => window.cancelAnimationFrame(frame)
+  }, [reduceMotion])
+
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startAngle: angleRef.current,
+      moved: false
+    }
+    suppressClickRef.current = false
+    stageRef.current?.setPointerCapture(event.pointerId)
+  }
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const delta = event.clientX - drag.startX
+    if (Math.abs(delta) > 5) drag.moved = true
+    if (!drag.moved) return
+
+    resumeAfterDragRef.current = true
+    suppressClickRef.current = true
+    angleRef.current = drag.startAngle + delta * 0.5
+    paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
+  }
+
+  const handlePointerUp = (event) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return
+    suppressClickRef.current = event.type === 'pointerup' && dragRef.current.moved
+    dragRef.current = null
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      angleRef.current += event.key === 'ArrowLeft' ? -90 : 90
+      paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
+    }
+  }
+
+  return (
+    <div
+      ref={stageRef}
+      className="product-ring-stage"
+      role="group"
+      aria-label={`${product.name} screenshots. Drag or use the arrow keys to rotate.`}
+      tabIndex={0}
+      onPointerEnter={() => { hoveredRef.current = true }}
+      onPointerLeave={() => {
+        hoveredRef.current = false
+        resumeAfterDragRef.current = false
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onKeyDown={handleKeyDown}
+    >
+      <div className="product-ring" ref={ringRef}>
+        {product.shots.map(([src, alt], index) => (
+          <button
+            key={src}
+            ref={(node) => { phoneRefs.current[index] = node }}
+            type="button"
+            className="product-phone"
+            style={{ '--phone-angle': `${index * 90}deg` }}
+            onClick={() => {
+              if (suppressClickRef.current) {
+                suppressClickRef.current = false
+                return
+              }
+              onOpenGallery(index)
+            }}
+            aria-label={`View ${alt}`}
+          >
+            <span className="product-phone-frame">
+              <img src={assetUrl(src)} alt="" loading="lazy" decoding="async" draggable="false" />
+            </span>
+            <span className="screen-caption">{alt}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function HeroSection({ onNavigate }) {
   const heroRef = useRef(null)
@@ -477,7 +607,7 @@ export function ProductsSection({ onOpenLightbox }) {
         <div className="products-stack">
           {products.map((product, index) => (
             <Reveal key={product.id} direction={index % 2 === 0 ? 'left' : 'right'}>
-              <SpotlightCard className="product-row">
+              <SpotlightCard className="product-row product-showcase-card">
                 <div className="product-info">
                   <img
                     className="product-icon"
@@ -490,22 +620,10 @@ export function ProductsSection({ onOpenLightbox }) {
                   <p>{product.text}</p>
                 </div>
 
-                <div className="product-screens" role="group" aria-label={`${product.name} screens`}>
-                  {product.shots.map(([src, alt], idx) => (
-                    <button
-                      key={src}
-                      type="button"
-                      className="screen-btn"
-                      onClick={() => openGallery(product, idx)}
-                      aria-label={`View ${alt}`}
-                    >
-                      <div className="screen-frame">
-                        <img src={assetUrl(src)} alt={alt} loading="lazy" decoding="async" />
-                      </div>
-                      <span className="screen-caption">{alt}</span>
-                    </button>
-                  ))}
-                </div>
+                <ProductScreenRing
+                  product={product}
+                  onOpenGallery={(index) => openGallery(product, index)}
+                />
               </SpotlightCard>
             </Reveal>
           ))}
