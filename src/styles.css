@@ -1002,18 +1002,60 @@ button {
    ========================================================================== */
 
 .about-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.82fr) 28px minmax(0, 1.18fr);
+  column-gap: 13px;
+  align-items: stretch;
+}
+
+.about-media {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-rail {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 44px;
+  color: var(--champagne);
+}
+
+.about-rail-number {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.about-rail-line {
+  width: 1px;
+  min-height: 90px;
+  flex: 1;
+  background: linear-gradient(180deg, rgba(234, 185, 101, 0.85), rgba(234, 185, 101, 0.08));
+}
+
+.about-rail-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  opacity: 0.8;
 }
 
 .about-content {
+  grid-column: 3;
   padding: 32px;
   border: 1px solid rgba(227, 194, 132, 0.3);
   border-radius: 18px;
   background: var(--surface);
   box-shadow: 0 28px 68px rgba(0, 0, 0, 0.36);
+  align-self: stretch;
 }
 
 .parallax-frame {
@@ -1036,6 +1078,80 @@ button {
 
 .about-photo img {
   object-position: center top;
+}
+
+.about-credentials {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 22px 24px 20px;
+  border: 1px solid rgba(227, 194, 132, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(234, 185, 101, 0.12), transparent 55%),
+    linear-gradient(145deg, rgba(16, 29, 59, 0.94), rgba(6, 12, 28, 0.96));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.about-credentials::after {
+  content: '';
+  position: absolute;
+  top: -34px;
+  right: -22px;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(234, 185, 101, 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(234, 185, 101, 0.08);
+  pointer-events: none;
+}
+
+.about-credentials-label {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--champagne);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-credentials-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-credentials-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-credentials-stats strong {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.about-credentials-stats span,
+.about-credentials-location {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.about-credentials-location {
+  display: block;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 226, 244, 0.12);
+  letter-spacing: 0.04em;
 }
 
 .about-content .section-heading {
@@ -1595,6 +1711,23 @@ button {
   .hero-split-grid,
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    gap: 28px;
+  }
+
+  .about-content {
+    grid-column: auto;
+  }
+
+  .about-rail {
+    display: none;
+  }
+
+  .about-media {
+    width: min(100%, 560px);
+    margin-inline: auto;
   }
 
   .hero-split-grid {

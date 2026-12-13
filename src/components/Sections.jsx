@@ -278,7 +278,27 @@ export function AboutSection() {
             alt="Abdul Rasheed seated at his executive desk in Dubai"
             className="about-photo"
           />
+          <div className="about-credentials">
+            <span className="about-credentials-label">Leadership at a glance</span>
+            <div className="about-credentials-stats">
+              <div>
+                <strong>06+</strong>
+                <span>Years of leadership</span>
+              </div>
+              <div>
+                <strong>10+</strong>
+                <span>Years of company experience</span>
+              </div>
+            </div>
+            <span className="about-credentials-location">Dubai, United Arab Emirates</span>
+          </div>
         </Reveal>
+
+        <div className="about-rail" aria-hidden="true">
+          <span className="about-rail-number">02</span>
+          <span className="about-rail-line" />
+          <span className="about-rail-label">VISION · LEADERSHIP · EVENTS</span>
+        </div>
 
         <Reveal className="about-content" direction="right">
           <Reveal className="section-eyebrow">
