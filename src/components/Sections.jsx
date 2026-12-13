@@ -507,7 +507,7 @@ export function ContactSection() {
         <Reveal direction="right">
           <SpotlightCard className="contact-panel">
             <h2>
-              Let’s build something <em className="serif-accent">meaningful.</em>
+              Let’s make your next event <em className="serif-accent">unforgettable.</em>
             </h2>
             <p className="contact-sub">
               Partnerships, custom software architecture, corporate events, or investment discussions across Dubai and India.
