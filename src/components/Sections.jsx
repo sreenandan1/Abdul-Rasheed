@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import {
   motion,
   useMotionValue,
@@ -16,11 +16,11 @@ import {
   associations,
   book,
   dossierFacts,
+  eventMoments,
   logos,
   moments,
   ozfero,
   phone,
-  products,
   statement,
   stats
 } from '../data.js'
@@ -38,127 +38,6 @@ import {
   SpotlightCard
 } from './MotionPrimitives.jsx'
 import CoverflowCarousel from './CoverflowCarousel.jsx'
-
-function paintProductRing(ring, phones, angle) {
-  if (!ring) return
-
-  ring.style.transform = `rotateY(${-angle}deg)`
-  phones.forEach((phone, index) => {
-    if (!phone) return
-    const orientation = ((index * 90 - angle) % 360 + 360) % 360
-    const facing = (1 + Math.cos((orientation * Math.PI) / 180)) / 2
-    phone.style.filter = `brightness(${0.5 + facing * 0.5}) blur(${(1 - facing) * 1.2}px)`
-  })
-}
-
-function ProductScreenRing({ product, onOpenGallery }) {
-  const stageRef = useRef(null)
-  const ringRef = useRef(null)
-  const phoneRefs = useRef([])
-  const angleRef = useRef(0)
-  const dragRef = useRef(null)
-  const suppressClickRef = useRef(false)
-  const reduceMotion = useReducedMotion()
-
-  useEffect(() => {
-    let frame = 0
-    let lastTime = 0
-
-    const animate = (time) => {
-      if (
-        lastTime &&
-        !dragRef.current &&
-        !reduceMotion
-      ) {
-        angleRef.current -= ((time - lastTime) * 360) / 14000
-      }
-      lastTime = time
-      paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
-      frame = window.requestAnimationFrame(animate)
-    }
-
-    frame = window.requestAnimationFrame(animate)
-    return () => window.cancelAnimationFrame(frame)
-  }, [reduceMotion])
-
-  const handlePointerDown = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startAngle: angleRef.current,
-      moved: false
-    }
-    suppressClickRef.current = false
-    stageRef.current?.setPointerCapture(event.pointerId)
-  }
-
-  const handlePointerMove = (event) => {
-    const drag = dragRef.current
-    if (!drag || drag.pointerId !== event.pointerId) return
-    const delta = event.clientX - drag.startX
-    if (Math.abs(delta) > 5) drag.moved = true
-    if (!drag.moved) return
-
-    suppressClickRef.current = true
-    angleRef.current = drag.startAngle + delta * 0.5
-    paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
-  }
-
-  const handlePointerUp = (event) => {
-    if (dragRef.current?.pointerId !== event.pointerId) return
-    suppressClickRef.current = event.type === 'pointerup' && dragRef.current.moved
-    dragRef.current = null
-  }
-
-  const handleKeyDown = (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault()
-      angleRef.current += event.key === 'ArrowLeft' ? -90 : 90
-      paintProductRing(ringRef.current, phoneRefs.current, angleRef.current)
-    }
-  }
-
-  return (
-    <div
-      ref={stageRef}
-      className="product-ring-stage"
-      role="group"
-      aria-label={`${product.name} screenshots. Rotates continuously. Drag or use the arrow keys to rotate.`}
-      tabIndex={0}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onKeyDown={handleKeyDown}
-    >
-      <div className="product-ring" ref={ringRef}>
-        {product.shots.map(([src, alt], index) => (
-          <button
-            key={src}
-            ref={(node) => { phoneRefs.current[index] = node }}
-            type="button"
-            className="product-phone"
-            style={{ '--phone-angle': `${index * 90}deg` }}
-            onClick={() => {
-              if (suppressClickRef.current) {
-                suppressClickRef.current = false
-                return
-              }
-              onOpenGallery(index)
-            }}
-            aria-label={`View ${alt}`}
-          >
-            <span className="product-phone-frame">
-              <img src={assetUrl(src)} alt="" loading="lazy" decoding="async" draggable="false" />
-            </span>
-            <span className="screen-caption">{alt}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 export function HeroSection({ onNavigate }) {
   const heroRef = useRef(null)
@@ -557,59 +436,35 @@ export function VenturesSection() {
   )
 }
 
-export function ProductsSection({ onOpenLightbox }) {
-  const openGallery = (product, startIdx) => {
-    const items = product.shots.map(([src, alt]) => ({
-      src: assetUrl(src),
-      alt,
-      title: product.name,
-      subtitle: alt,
-      tag: product.platforms
-    }))
-    onOpenLightbox(items, startIdx)
-  }
-
+export function ServicesSection() {
   return (
-    <section className="section" id="products">
+    <section className="section" id="services">
       <div className="shell">
         <div className="section-header">
           <Reveal className="section-eyebrow">
-            <ShinyText>04 · Digital Platforms</ShinyText>
+            <ShinyText>04 · Event Services</ShinyText>
           </Reveal>
           <h2 className="section-heading">
-            <BlurText text="Products" />
+            <BlurText text="Services" />
           </h2>
           <Reveal delay={0.06}>
             <p className="section-sub">
-              Explore the Attendance &amp; Payroll Application for employee attendance, workforce monitoring, and payroll management.
+              Explore event stages, conferences, gala nights, exhibitions, and live experiences produced by our team.
             </p>
           </Reveal>
         </div>
 
-        <div className="products-stack">
-          {products.map((product, index) => (
-            <Reveal key={product.id} direction={index % 2 === 0 ? 'left' : 'right'}>
-              <SpotlightCard className="product-row product-showcase-card">
-                <div className="product-info">
-                  <img
-                    className="product-icon"
-                    src={assetUrl(product.icon)}
-                    alt={`${product.name} icon`}
-                    loading="lazy"
-                  />
-                  <span className="subtle-label">{product.platforms}</span>
-                  <h3>{product.name}</h3>
-                  <p>{product.text}</p>
-                </div>
-
-                <ProductScreenRing
-                  product={product}
-                  onOpenGallery={(index) => openGallery(product, index)}
-                />
-              </SpotlightCard>
-            </Reveal>
-          ))}
-        </div>
+        <CoverflowCarousel
+          cards={eventMoments.map((moment, index) => ({
+            id: `service-moment-${index}`,
+            src: assetUrl(moment.src),
+            alt: moment.alt,
+            category: moment.category,
+            title: moment.title
+          }))}
+          label="Event services gallery"
+          variant="services"
+        />
       </div>
     </section>
   )
@@ -628,7 +483,7 @@ export function MomentsSection() {
           </h2>
           <Reveal delay={0.06}>
             <p className="section-sub">
-              Snapshots from Dubai Run on Sheikh Zayed Road, entrepreneurship podcasts, international exhibitions, and Team Ozfero.
+              A look at conferences, award nights, exhibitions, and live experiences delivered by our events team.
             </p>
           </Reveal>
         </div>
@@ -690,7 +545,7 @@ export function FooterSection({ onNavigate }) {
           <a href={assetUrl('./')} onClick={(e) => onNavigate(e, 'top', './')}>Home</a>
           <a href={assetUrl('./about/')} onClick={(e) => onNavigate(e, 'about', './about/')}>About</a>
           <a href={assetUrl('./ventures/')} onClick={(e) => onNavigate(e, 'companies', './ventures/')}>Ventures</a>
-          <a href={assetUrl('./products/')} onClick={(e) => onNavigate(e, 'products', './products/')}>Products</a>
+          <a href={assetUrl('./services/')} onClick={(e) => onNavigate(e, 'services', './services/')}>Services</a>
           <a href={assetUrl('./moments/')} onClick={(e) => onNavigate(e, 'moments', './moments/')}>Moments</a>
           <a href={assetUrl('./contact/')} onClick={(e) => onNavigate(e, 'contact', './contact/')}>Contact</a>
         </nav>

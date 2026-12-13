@@ -23,10 +23,10 @@ const SEO_ROUTES = [
     priority: '0.9'
   },
   {
-    slug: 'products',
-    title: 'Attendance & Payroll Application',
-    description: 'Explore the Attendance & Payroll Application, a workforce management solution for employee attendance, staff monitoring, and payroll.',
-    breadcrumb: 'Products',
+    slug: 'services',
+    title: 'Event Services | Abdul Rasheed',
+    description: 'Explore event planning, conferences, exhibitions, event production, lighting, staging, streaming, and event technology services in Dubai.',
+    breadcrumb: 'Services',
     priority: '0.8'
   },
   {

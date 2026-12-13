@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import AmbientBackdrop from './components/AmbientBackdrop.jsx'
 import { ClassicHeader, MobileDock, ScrollProgress } from './components/HeaderDock.jsx'
-import LightboxModal from './components/LightboxModal.jsx'
 import {
   AboutSection,
   ContactSection,
   FooterSection,
   HeroSection,
   MomentsSection,
-  ProductsSection,
+  ServicesSection,
   VenturesMarquee,
   VenturesSection
 } from './components/Sections.jsx'
@@ -18,12 +17,13 @@ const SECTION_ROUTES = {
   about: 'about',
   ventures: 'companies',
   companies: 'companies',
-  products: 'products',
+  products: 'services',
+  services: 'services',
   moments: 'moments',
   contact: 'contact'
 }
 
-const TRACKED_SECTIONS = ['top', 'about', 'companies', 'products', 'moments', 'contact']
+const TRACKED_SECTIONS = ['top', 'about', 'companies', 'services', 'moments', 'contact']
 
 function scrollToSection(sectionId) {
   const el = document.getElementById(sectionId)
@@ -33,7 +33,6 @@ function scrollToSection(sectionId) {
 export default function App() {
   const [activeSection, setActiveSection] = useState('top')
   const [heroVisible, setHeroVisible] = useState(true)
-  const [lightbox, setLightbox] = useState({ items: [], index: null })
 
   const handleNavigate = useCallback((e, sectionId, routePath) => {
     e.preventDefault()
@@ -45,18 +44,6 @@ export default function App() {
         // Ignore history errors in non-HTTP contexts
       }
     }
-  }, [])
-
-  const openLightbox = useCallback((items, index) => {
-    setLightbox({ items, index })
-  }, [])
-
-  const closeLightbox = useCallback(() => {
-    setLightbox({ items: [], index: null })
-  }, [])
-
-  const navigateLightbox = useCallback((nextIndex) => {
-    setLightbox((prev) => ({ ...prev, index: nextIndex }))
   }, [])
 
   useEffect(() => {
@@ -99,20 +86,13 @@ export default function App() {
         <VenturesMarquee />
         <AboutSection />
         <VenturesSection />
-        <ProductsSection onOpenLightbox={openLightbox} />
+        <ServicesSection />
         <MomentsSection />
         <ContactSection />
       </main>
 
       {/* <FooterSection onNavigate={handleNavigate} /> */}
       <MobileDock activeSection={activeSection} onNavigate={handleNavigate} />
-
-      <LightboxModal
-        items={lightbox.items}
-        activeIndex={lightbox.index}
-        onClose={closeLightbox}
-        onNavigate={navigateLightbox}
-      />
     </>
   )
 }

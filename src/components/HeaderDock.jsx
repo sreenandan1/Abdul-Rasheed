@@ -5,7 +5,7 @@ import { Magnetic } from './MotionPrimitives.jsx'
 const NAV_ITEMS = [
   { id: 'about', label: 'About', route: './about/' },
   { id: 'companies', label: 'Ventures', route: './ventures/' },
-  { id: 'products', label: 'Products', route: './products/' },
+  { id: 'services', label: 'Services', route: './services/' },
   { id: 'moments', label: 'Moments', route: './moments/' },
   { id: 'contact', label: 'Contact', route: './contact/' }
 ]
@@ -92,13 +92,13 @@ export function MobileDock({ activeSection, onNavigate }) {
       )
     },
     {
-      id: 'products',
-      route: './products/',
-      label: 'Products',
+      id: 'services',
+      route: './services/',
+      label: 'Services',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <rect x="6" y="2" width="12" height="20" rx="2.5" />
-          <circle cx="12" cy="18" r="0.8" fill="currentColor" />
+          <path d="M4 20V9l8-5 8 5v11" />
+          <path d="M9 20v-6h6v6M2 20h20" />
         </svg>
       )
     }

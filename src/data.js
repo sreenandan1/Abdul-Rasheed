@@ -1,5 +1,5 @@
 // Portfolio V2 Data & Route Helpers
-const ROUTE_SLUGS = ['about', 'ventures', 'companies', 'products', 'moments', 'faq', 'contact']
+const ROUTE_SLUGS = ['about', 'ventures', 'companies', 'products', 'services', 'moments', 'faq', 'contact']
 
 export function assetUrl(path) {
   if (!path || !path.startsWith('./')) return path
@@ -206,23 +206,79 @@ export const associations = [
 
 export const companies = associations
 
-export const products = [
+export const eventMoments = [
   {
-    id: 'attendance',
-    num: '01',
-    category: 'Enterprise Workforce SaaS',
-    platforms: 'iOS · Android · Web',
-    name: 'Attendance & Payroll Application',
-    icon: './assets/icon-att.jpg',
-    text: 'A smart workforce management solution designed to simplify employee attendance, workforce monitoring, and payroll management for businesses.',
-    highlights: ['Automated Payroll Cycles', 'Real-Time Staff Roster', 'Smart Attendance Calendar'],
-    shots: [
-      ['./assets/a1.jpg', 'Company settings'],
-      ['./assets/a2.jpg', 'Staff dashboard'],
-      ['./assets/a3.jpg', 'Add new staff'],
-      ['./assets/a4.jpg', 'Attendance calendar']
-    ]
-  }
+    src: './assets/event-moment-01.jpg',
+    alt: 'Conference stage and gala banquet setup',
+    category: 'Gala Night',
+    title: 'A grand stage for a landmark gathering'
+  },
+  {
+    src: './assets/event-moment-02.jpg',
+    alt: 'Awards event production and conference setup',
+    category: 'Live Production',
+    title: 'Precision behind every live moment'
+  },
+  {
+    src: './assets/event-moment-03.jpg',
+    alt: 'Corporate conference with colorful stage lighting',
+    category: 'Corporate Events',
+    title: 'A room made for big conversations'
+  },
+  {
+    src: './assets/event-moment-04.jpg',
+    alt: 'BNI East Dubai event on a red-lit stage',
+    category: 'Conferences',
+    title: 'Ideas take the spotlight'
+  },
+  {
+    src: './assets/event-moment-05.jpg',
+    alt: 'BNI East Dubai conference stage and audience',
+    category: 'Live Shows',
+    title: 'An audience, fully immersed'
+  },
+  {
+    src: './assets/event-moment-06.jpg',
+    alt: 'Awards ceremony stage with large event screens',
+    category: 'Awards',
+    title: 'Celebrating excellence on stage'
+  },
+  {
+    src: './assets/event-moment-07.jpg',
+    alt: 'Gala event with dramatic stage lighting',
+    category: 'Gala Night',
+    title: 'A night designed to shine'
+  },
+  {
+    src: './assets/event-moment-08.jpg',
+    alt: 'Banquet hall prepared for a live event',
+    category: 'Event Production',
+    title: 'Every detail, ready for the room'
+  },
+  {
+    src: './assets/event-moment-09.jpg',
+    alt: 'Conference hall illuminated with event lighting',
+    category: 'Conferences',
+    title: 'Lighting that sets the atmosphere'
+  },
+  {
+    src: './assets/event-moment-10.jpg',
+    alt: 'Large conference venue with blue stage lighting',
+    category: 'Exhibitions',
+    title: 'A bold space for ideas to connect'
+  },
+  {
+    src: './assets/event-moment-11.jpg',
+    alt: 'Outdoor evening event with stage and lounge seating',
+    category: 'Outdoor Experiences',
+    title: 'Open-air evenings, beautifully staged'
+  },
+  {
+    src: './assets/event-moment-12.jpg',
+    alt: 'Conference auditorium arranged for a presentation',
+    category: 'Live Shows',
+    title: 'A signature setting for every story'
+  },
 ]
 
 export const moments = [
@@ -246,34 +302,33 @@ export const moments = [
     src: './assets/moment-ashique-square-4096-4.jpg',
     alt: 'Ashique P K at the Our Journey, Our Vision event'
   },
-  // Temporarily hidden Moments photos; restore them when requested.
-  // {
-  //   src: './assets/moment-DSC06151.jpg',
-  //   alt: 'Ashique P K speaking on a blue-lit stage'
-  // },
-  // {
-  //   src: './assets/moment-DSC05835.jpg',
-  //   alt: 'Ashique P K holding a microphone at an event'
-  // },
-  // {
-  //   src: './assets/moment-DSC05834.jpg',
-  //   alt: 'Ashique P K presenting to an audience'
-  // },
-  // {
-  //   src: './assets/moment-DSC05797.jpg',
-  //   alt: 'Ashique P K presenting on stage at a staff meeting'
-  // },
-  // {
-  //   src: './assets/moment-DSC05787.jpg',
-  //   alt: 'Ashique P K speaking at the Our Journey, Our Vision event'
-  // }
+  {
+    src: './assets/moment-DSC06151.jpg',
+    alt: 'Ashique P K speaking on a blue-lit stage'
+  },
+  {
+    src: './assets/moment-DSC05835.jpg',
+    alt: 'Ashique P K holding a microphone at an event'
+  },
+  {
+    src: './assets/moment-DSC05834.jpg',
+    alt: 'Ashique P K presenting to an audience'
+  },
+  {
+    src: './assets/moment-DSC05797.jpg',
+    alt: 'Ashique P K presenting on stage at a staff meeting'
+  },
+  {
+    src: './assets/moment-DSC05787.jpg',
+    alt: 'Ashique P K speaking at the Our Journey, Our Vision event'
+  }
 ]
 
 export const chapters = [
   { id: 'top', num: '01', label: 'Intro', route: './' },
   { id: 'about', num: '02', label: 'Identity', route: './about/' },
   { id: 'companies', num: '03', label: 'Ventures', route: './ventures/' },
-  { id: 'products', num: '04', label: 'Products', route: './products/' },
+  { id: 'services', num: '04', label: 'Services', route: './services/' },
   { id: 'moments', num: '05', label: 'Moments', route: './moments/' },
   { id: 'contact', num: '06', label: 'Connect', route: './contact/' }
 ]
